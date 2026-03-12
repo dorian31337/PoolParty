@@ -37,25 +37,6 @@ std::shared_ptr<HANDLE> w_DuplicateHandle(
 	return std::shared_ptr<HANDLE>(new HANDLE(hTargetHandle), [](HANDLE* p_handle) {CloseHandle(*p_handle); });
 }
 
-std::shared_ptr<HANDLE> w_CreateEvent(LPSECURITY_ATTRIBUTES lpEventAttributes, BOOL bManualReset, BOOL bInitalState, LPWSTR lpName)
-{
-	const auto hEvent = RAISE_IF_HANDLE_INVALID(
-		"CreateEvent",
-		CreateEvent(
-			lpEventAttributes,
-			bManualReset,
-			bInitalState,
-			lpName)
-	);
-	
-	if (GetLastError() == ERROR_ALREADY_EXISTS)
-	{
-		std::printf("WARNING: The event `%S` already exists\n", lpName);
-	}
-
-	return std::shared_ptr<HANDLE>(new HANDLE(hEvent), [](HANDLE* p_handle){CloseHandle(*p_handle);});
-}
-
 std::shared_ptr<HANDLE> w_CreateFile(
 	LPCWSTR lpFileName,
 	DWORD dwDesiredAccess,
@@ -99,45 +80,6 @@ void w_WriteFile(HANDLE hFile, LPCVOID lpBuffer, DWORD dwNumberOfBytesToWrite, L
 
 }
 
-std::shared_ptr<HANDLE> w_CreateJobObject(LPSECURITY_ATTRIBUTES lpJobAttributes, LPWSTR lpName)
-{
-	const auto hJob = RAISE_IF_HANDLE_INVALID("CreateJobObject",
-		CreateJobObject(
-			lpJobAttributes,
-			lpName)
-	);
-
-	if (GetLastError() == ERROR_ALREADY_EXISTS) 
-	{
-		std::printf("WARNING: The job `%S` already exists\n", lpName);
-	}
-
-	return std::shared_ptr<HANDLE>(new HANDLE(hJob), [](HANDLE* p_handle) {CloseHandle(*p_handle); });
-}
-
-void w_SetInformationJobObject(HANDLE hJob, JOBOBJECTINFOCLASS JobObjectInformationClass, LPVOID lpJobObjectInformation, DWORD cbJobObjectInformationLength)
-{
-	RAISE_IF_FALSE(
-		"SetInformationJobObject",
-		SetInformationJobObject(
-			hJob, 
-			JobObjectInformationClass, 
-			lpJobObjectInformation, 
-			cbJobObjectInformationLength)
-	);
-
-}
-
-void w_AssignProcessToJobObject(HANDLE hJob, HANDLE hProcess)
-{
-	RAISE_IF_FALSE(
-		"AssignProcessToJobObject",
-		AssignProcessToJobObject(
-			hJob, 
-			hProcess)
-	);
-}
-
 // TODO: Figure out including this in the error handlers
 LPVOID w_VirtualAllocEx(HANDLE hTargetPid, SIZE_T szSizeOfChunk, DWORD dwAllocationType, DWORD dwProtect)
 {
@@ -163,12 +105,3 @@ void w_WriteProcessMemory(HANDLE hTargetPid, LPVOID AllocatedMemory, LPVOID pBuf
 	);
 }
 
-void w_SetEvent(HANDLE hEvent)
-{
-	RAISE_IF_FALSE(
-		"SetEvent",
-		SetEvent(
-			hEvent
-		)
-	);
-}

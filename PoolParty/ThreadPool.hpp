@@ -340,46 +340,12 @@ typedef struct _FULL_TP_JOB
     struct _RTL_SRWLOCK RundownLock;
 } FULL_TP_JOB, * PFULL_TP_JOB;
 
-typedef VOID(NTAPI* PTP_ALPC_CALLBACK)(
-    _Inout_ PTP_CALLBACK_INSTANCE Instance,
-    _Inout_opt_ PVOID Context,
-    _In_ PFULL_TP_ALPC Alpc
-);
-
 // -------------------------------------//
 // NTDLL Internal functions definitions //
 // -------------------------------------//
-
-EXTERN_C
-NTSTATUS NTAPI TpAllocAlpcCompletion(
-    _Out_ PFULL_TP_ALPC* AlpcReturn,
-    _In_ HANDLE AlpcPort,
-    _In_ PTP_ALPC_CALLBACK Callback,
-    _Inout_opt_ PVOID Context,
-    _In_opt_ PTP_CALLBACK_ENVIRON CallbackEnviron
-);
-
-EXTERN_C
-NTSTATUS NTAPI TpAllocJobNotification(
-    _Out_ PFULL_TP_JOB* JobReturn,
-    _In_ HANDLE HJob,
-    _In_ PVOID Callback,
-    _Inout_opt_ PVOID Context,
-    _In_opt_ PTP_CALLBACK_ENVIRON CallbackEnviron
-);
 
 // ------------//
 // Proto types //
 // ------------//
 
-PFULL_TP_WORK w_CreateThreadpoolWork(PTP_WORK_CALLBACK pWorkCallback, PVOID pWorkContext, PTP_CALLBACK_ENVIRON pCallbackEnviron);
-
-PFULL_TP_WAIT w_CreateThreadpoolWait(PTP_WAIT_CALLBACK pWaitCallback, PVOID pWaitContext, PTP_CALLBACK_ENVIRON pCallbackEnviron);
-
 PFULL_TP_IO w_CreateThreadpoolIo(HANDLE hFile, PTP_WIN32_IO_CALLBACK pCallback, PVOID pContext, PTP_CALLBACK_ENVIRON pCallbackEnviron);
-
-PFULL_TP_ALPC w_TpAllocAlpcCompletion(HANDLE hAlpc, PTP_ALPC_CALLBACK pCallback, PVOID pContext, PTP_CALLBACK_ENVIRON pCallbackEnviron);
-
-PFULL_TP_JOB w_TpAllocJobNotification(HANDLE hJob, PVOID pCallback, PVOID pContext, PTP_CALLBACK_ENVIRON pCallbackEnviron);
-
-PFULL_TP_TIMER w_CreateThreadpoolTimer(PTP_TIMER_CALLBACK pTimerCallback, PVOID pTimerContext, PTP_CALLBACK_ENVIRON pCallbackEnviron);

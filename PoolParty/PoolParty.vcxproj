@@ -25,7 +25,6 @@
     <ClInclude Include="PoolParty.hpp" />
     <ClInclude Include="ThreadPool.hpp" />
     <ClInclude Include="WinApi.hpp" />
-    <ClInclude Include="WorkerFactory.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="HandleHijacker.cpp" />
@@ -35,7 +34,6 @@
     <ClCompile Include="PoolParty.cpp" />
     <ClCompile Include="ThreadPool.cpp" />
     <ClCompile Include="WinApi.cpp" />
-    <ClCompile Include="WorkerFactory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
