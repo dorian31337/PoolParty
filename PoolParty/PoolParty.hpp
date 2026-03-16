@@ -17,21 +17,18 @@
 #include "WinApi.hpp"
 #include "HandleHijacker.hpp"
 
-#define POOL_PARTY_POEM "Dive right in and make a splash,\n" \
-                        "We're throwing a pool party in a flash!\n" \
-                        "Bring your swimsuits and sunscreen galore,\n" \
-                        "We'll turn up the heat and let the good times pour!\n"
+#define PP_POEM "[+] Application start";
 
-#define POOL_PARTY_FILE_NAME L"PoolParty.txt"
+#define PP_FILE_NAME L"App.log"
 
 namespace logging = boost::log;
 namespace keywords = boost::log::keywords;
 
-typedef struct _POOL_PARTY_CMD_ARGS
-{
-	BOOL bDebugPrivilege;
+typedef struct _POOL_PARTY_CMD_ARGS {
 	int TargetPid;
-} POOL_PARTY_CMD_ARGS, * PPOOL_PARTY_CMD_ARGS;
+	BOOL bDebugPrivilege;
+	std::string ShellcodeFilePath;
+} POOL_PARTY_CMD_ARGS;
 
 class PoolParty
 {
